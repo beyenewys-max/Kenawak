@@ -1,0 +1,165 @@
+<html>
+const COLORS = {
+  blue: "#0B63D6",
+  gold: "#D4AF37",
+  black: "#0B0B0B",
+  light: "#F7F9FB",
+};
+
+function Logo() {
+  return (
+    <div className="flex items-center gap-2 font-bold text-xl" style={{ color: COLORS.blue }}>
+      KW
+    </div>
+  );
+}
+
+function Nav({ setPage, page }) {
+  const items = ["Home", "About", "Services", "Products", "Blog", "Contact"];
+  return (
+    <nav className="flex gap-4">
+      {items.map((it) => (
+        <button
+          key={it}
+          onClick={() => setPage(it)}
+          className={`px-3 py-2 rounded-md text-sm font-medium ${
+            page === it ? "bg-white shadow" : "hover:underline"
+          }`}
+        >
+          {it}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function Hero({ onCTAClick }) {
+  return (
+    <header className="bg-gradient-to-r from-blue-600 to-blue-400 text-white p-12 rounded-2xl shadow-lg">
+      <h1 className="text-4xl font-extrabold">KenaWaq Garment Design & Sewing</h1>
+      <p className="mt-4 text-lg">
+        Professional garment design, tailored manufacturing, and small-batch production — from concept
+        to finished product.
+      </p>
+      <div className="mt-6 flex gap-3">
+        <button
+          onClick={onCTAClick}
+          className="px-5 py-3 rounded-md font-semibold"
+          style={{ background: COLORS.gold }}
+        >
+          Request Quote
+        </button>
+        <a href="#contact" className="px-5 py-3 rounded-md border border-white">
+          Contact Us
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="mt-12 py-8 border-t text-center text-sm text-gray-600">
+      © {new Date().getFullYear()} KenaWaq Garment. All rights reserved. <br />
+      Phone: +251 92 484 6763 • Email: info@kenawaq.com
+    </footer>
+  );
+}
+
+function Home({ onShowQuote }) {
+  return (
+    <main className="space-y-8">
+      <section>
+        <h2 className="text-2xl font-semibold">What we do</h2>
+        <p className="mt-2 text-gray-700">
+          Design, grading, sample making, pattern drafting, cutting, sewing, and finishing for
+          small-to-medium runs. We handle bespoke orders and private-label production.
+        </p>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-semibold">Services</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <div className="p-4 rounded-lg border">Pattern Drafting & Grading</div>
+          <div className="p-4 rounded-lg border">Sample & Prototyping</div>
+          <div className="p-4 rounded-lg border">Bulk Production & Quality Control</div>
+        </div>
+      </section>
+
+      <section>
+        <h3 className="text-xl font-semibold">Featured Products</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-4">
+          <div className="border rounded-lg p-4">Product card — add images and descriptions</div>
+          <div className="border rounded-lg p-4">Product card</div>
+          <div className="border rounded-lg p-4">Product card</div>
+        </div>
+      </section>
+
+      <section className="bg-white p-6 rounded-lg shadow">
+        <h3 className="text-xl font-semibold">Request a Quote</h3>
+        <p className="mt-2 text-gray-700">Share measurements, quantities, and any reference images.</p>
+        <button
+          onClick={onShowQuote}
+          className="mt-4 px-4 py-2 rounded-md font-medium"
+          style={{ background: COLORS.blue, color: "white" }}
+        >
+          Open Quote Form
+        </button>
+      </section>
+    </main>
+  );
+}
+
+export default function MainWebsite() {
+  const [page, setPage] = useState("Home");
+  const [showQuote, setShowQuote] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <header className="flex items-center justify-between py-4">
+        <Logo />
+        <Nav page={page} setPage={setPage} />
+      </header>
+
+      <Hero onCTAClick={() => setShowQuote(true)} />
+
+      <div className="mt-8">
+        {page === "Home" && <Home onShowQuote={() => setShowQuote(tru
+
+Sisay, [9/18/2025 7:44 AM]
+e)} />}
+        {page === "About" && <div>About Page</div>}
+        {page === "Services" && <div>Services Page</div>}
+        {page === "Products" && <div>Products Page</div>}
+        {page === "Blog" && <div>Blog Page</div>}
+        {page === "Contact" && <div>Contact Page</div>}
+      </div>
+
+      <Footer />
+
+      {showQuote && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+          <div className="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 className="text-lg font-semibold">Request a Quote</h3>
+            <input className="w-full p-2 border rounded mt-2" placeholder="Name" />
+            <input className="w-full p-2 border rounded mt-2" placeholder="Phone or Email" />
+            <textarea
+              className="w-full p-2 border rounded mt-2"
+              placeholder="Project details"
+              rows={4}
+            ></textarea>
+            <div className="mt-4 flex justify-end gap-2">
+              <button onClick={() => setShowQuote(false)} className="px-3 py-2 rounded border">
+                Close
+              </button>
+              <button className="px-3 py-2 rounded text-white" style={{ background: COLORS.gold }}>
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+</html>
